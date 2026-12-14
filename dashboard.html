@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | GOOD OCTOPUS</title>
+<style>
+:root {
+  --deep-ocean: #021b33;
+  --mid-ocean: #064273;
+  --aqua-glow: #38bdf8;
+  --pink-octo: #ff6b9d;
+  --pink-light: #ff9ebb;
+  --pink-dark: #d94177;
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.24);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg, #075985 0%, #03396c 35%, #022447 70%, #011429 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.ocean-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.water-glow {
+  position: absolute;
+  width: 140%;
+  height: 140%;
+  top: -20%;
+  left: -20%;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.14), transparent 50%),
+    radial-gradient(circle at 75% 65%, rgba(14, 165, 233, 0.12), transparent 55%);
+  animation: pulseWater 11s ease-in-out infinite alternate;
+}
+
+@keyframes pulseWater {
+  to { transform: scale(1.08) translate(-2%, 2%); }
+}
+
+.ocean-waves {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  opacity: 0.45;
+}
+
+.wave-layer {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 200%;
+  height: 140px;
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+}
+
+.wave-1 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath d='M0 40 C300 110 400 0 600 50 C800 100 900 10 1200 40 L1200 0 L0 0Z' fill='%2338bdf8' fill-opacity='.35'/%3E%3C/svg%3E");
+  animation: driftWave 12s linear infinite;
+}
+
+.wave-2 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath d='M0 60 C250 0 450 110 600 45 C750 -10 950 90 1200 60 L1200 0 L0 0Z' fill='%237dd3fc' fill-opacity='.25'/%3E%3C/svg%3E");
+  animation: driftWaveReverse 17s linear infinite;
+}
+
+@keyframes driftWave { to { transform: translateX(-50%); } }
+@keyframes driftWaveReverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+.sun-rays {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 80%;
+  background: repeating-linear-gradient(
+    105deg,
+    rgba(125, 211, 252, 0.09) 0px,
+    rgba(125, 211, 252, 0.09) 42px,
+    transparent 42px,
+    transparent 112px
+  );
+  mask-image: linear-gradient(to bottom, black, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+  animation: shimmerRays 8s ease-in-out infinite alternate;
+}
+
+@keyframes shimmerRays {
+  from { transform: skewX(-5deg) translateX(-18px); opacity: 0.6; }
+  to { transform: skewX(5deg) translateX(18px); opacity: 1; }
+}
+
+.bubbles span {
+  position: absolute;
+  bottom: -60px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(186, 230, 253, 0.18));
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 50%;
+  animation: riseBubble linear infinite;
+}
+
+.bubbles span:nth-child(1) { left: 6%; width: 14px; height: 14px; animation-duration: 10s; }
+.bubbles span:nth-child(2) { left: 18%; width: 22px; height: 22px; animation-duration: 14s; animation-delay: 2s; }
+.bubbles span:nth-child(3) { left: 48%; width: 18px; height: 18px; animation-duration: 12s; animation-delay: 1s; }
+.bubbles span:nth-child(4) { left: 75%; width: 12px; height: 12px; animation-duration: 9s; animation-delay: 4s; }
+.bubbles span:nth-child(5) { left: 88%; width: 20px; height: 20px; animation-duration: 13s; animation-delay: 2s; }
+
+@keyframes riseBubble {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  15% { opacity: 0.8; }
+  100% { transform: translateY(-110vh) translateX(-16px) scale(1.12); opacity: 0; }
+}
+
+.background-octopus {
+  position: absolute;
+  width: 85px;
+  height: 85px;
+  opacity: 0.22;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.2));
+}
+
+.octo-one { top: 24%; left: -100px; animation: octopusSwim 32s linear infinite; }
+.octo-two { top: 68%; right: -100px; animation: octopusSwimReverse 38s linear infinite; animation-delay: 8s; width: 65px; height: 65px; }
+
+@keyframes octopusSwim {
+  0% { transform: translateX(-100px) translateY(0) rotate(-8deg); }
+  50% { transform: translateX(55vw) translateY(25px) rotate(-5deg); }
+  100% { transform: translateX(115vw) translateY(0) rotate(-8deg); }
+}
+
+@keyframes octopusSwimReverse {
+  0% { transform: translateX(100px) scaleX(-1) translateY(0); }
+  50% { transform: translateX(-55vw) scaleX(-1) translateY(-30px); }
+  100% { transform: translateX(-115vw) scaleX(-1) translateY(20px); }
+}
+
+.seafloor {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 130px;
+  overflow: hidden;
+}
+
+.kelp {
+  position: absolute;
+  bottom: -10px;
+  transform-origin: bottom center;
+  animation: swayKelp 4.8s ease-in-out infinite alternate;
+  opacity: 0.48;
+}
+
+@keyframes swayKelp {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(7deg); }
+}
+
+@keyframes floatOctopus {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+.octopus-float {
+  animation: floatOctopus 4.2s ease-in-out infinite;
+  filter: drop-shadow(0 12px 22px rgba(255, 107, 157, 0.35));
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(2, 27, 51, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 14px 18px;
+}
+
+.nav-inner {
+  max-width: 1040px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.4px;
+}
+
+.brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink-light), var(--pink-dark));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(255, 107, 157, 0.45);
+}
+
+.home-link {
+  color: #bae6fd;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.home-link:hover { color: #ffffff; }
+
+main {
+  position: relative;
+  z-index: 10;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 60px 18px 80px;
+  text-align: center;
+}
+
+.hero-octo {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 22px;
+}
+
+h1 {
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 900;
+  margin-bottom: 28px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 22px;
+  padding: 28px 24px;
+  box-shadow: 0 12px 32px rgba(1, 20, 41, 0.35);
+}
+
+.stat-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #bae6fd;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 44px;
+  font-weight: 900;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-referrals {
+  display: inline-block;
+  padding: 16px 32px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--pink-octo), var(--pink-dark));
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(255, 107, 157, 0.4);
+  transition: transform 0.2s;
+}
+
+.btn-referrals:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="ocean-scene" aria-hidden="true">
+  <div class="water-glow"></div>
+  <div class="ocean-waves">
+    <div class="wave-layer wave-1"></div>
+    <div class="wave-layer wave-2"></div>
+  </div>
+  <div class="sun-rays"></div>
+  <div class="bubbles">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="background-octopus octo-one">
+    <svg viewBox="0 0 200 200" width="100%" height="100%">
+      <g fill="#ff6b9d">
+        <path d="M70 105 C35 125 25 150 38 165 Q50 175 65 135Z"/>
+        <path d="M85 115 C65 145 65 175 80 180 Q95 185 98 130Z"/>
+        <path d="M115 115 C135 145 135 175 120 180 Q105 185 102 130Z"/>
+        <path d="M130 105 C165 125 175 150 162 165 Q150 175 135 135Z"/>
+      </g>
+      <ellipse cx="100" cy="75" rx="53" ry="48" fill="#ff9ebb"/>
+      <circle cx="82" cy="77" r="7" fill="#021b33"/>
+      <circle cx="118" cy="77" r="7" fill="#021b33"/>
+      <path d="M92 91 Q100 100 108 91" fill="none" stroke="#021b33" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="background-octopus octo-two">
+    <svg viewBox="0 0 200 200" width="100%" height="100%">
+      <g fill="#38bdf8">
+        <path d="M70 105 C35 125 25 150 38 165 Q50 175 65 135Z"/>
+        <path d="M85 115 C65 145 65 175 80 180 Q95 185 98 130Z"/>
+        <path d="M115 115 C135 145 135 175 120 180 Q105 185 102 130Z"/>
+        <path d="M130 105 C165 125 175 150 162 165 Q150 175 135 135Z"/>
+      </g>
+      <ellipse cx="100" cy="75" rx="53" ry="48" fill="#7dd3fc"/>
+      <circle cx="82" cy="77" r="7" fill="#021b33"/>
+      <circle cx="118" cy="77" r="7" fill="#021b33"/>
+      <path d="M92 91 Q100 100 108 91" fill="none" stroke="#021b33" stroke-width="3"/>
+    </svg>
+  </div>
+  <div class="seafloor">
+    <svg class="kelp" style="left:6%;width:42px;height:110px" viewBox="0 0 40 110">
+      <path d="M20 110 C10 85 30 65 18 40 C8 20 25 10 20 0" stroke="#0ea5e9" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </svg>
+    <svg class="kelp" style="right:8%;width:44px;height:115px;animation-delay:.5s" viewBox="0 0 40 110">
+      <path d="M20 110 C10 85 30 65 18 40 C8 20 25 10 20 0" stroke="#0284c7" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-badge">
+        <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="24" r="16" fill="#fff"/>
+          <circle cx="26" cy="23" r="2.5" fill="#021b33"/>
+          <circle cx="38" cy="23" r="2.5" fill="#021b33"/>
+          <path d="M18 36 Q14 50 10 52 M26 38 Q24 52 22 54 M38 38 Q40 52 42 54 M46 36 Q50 50 54 52" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <span>GOOD OCTOPUS</span>
+    </a>
+    <a href="index.html" class="home-link">Back to Home</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero-octo">
+    <svg class="octopus-float" width="120" height="120" viewBox="0 0 220 220" aria-hidden="true">
+      <g fill="#ff6b9d">
+        <path d="M72 118 C36 140 28 175 44 190 Q58 198 72 150 Z"/>
+        <path d="M92 128 C72 162 72 195 88 200 Q104 202 106 144 Z"/>
+        <path d="M128 128 C148 162 148 195 132 200 Q116 202 114 144 Z"/>
+        <path d="M148 118 C184 140 192 175 176 190 Q162 198 148 150 Z"/>
+      </g>
+      <ellipse cx="110" cy="84" rx="58" ry="52" fill="#ff9ebb"/>
+      <circle cx="90" cy="86" r="8" fill="#021b33"/>
+      <circle cx="130" cy="86" r="8" fill="#021b33"/>
+      <circle cx="88" cy="83" r="2.5" fill="#ffffff"/>
+      <circle cx="128" cy="83" r="2.5" fill="#ffffff"/>
+      <path d="M100 100 Q110 112 120 100" fill="none" stroke="#021b33" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <h1>Dashboard</h1>
+
+  <div class="cards-grid">
+    <div class="stat-card">
+      <div class="stat-label">Gifts</div>
+      <div class="stat-value">$0</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Referral</div>
+      <div class="stat-value">$0</div>
+    </div>
+  </div>
+
+  <a href="referrals.html" class="btn-referrals">Go to Referrals</a>
+</main>
+
+</body>
+</html>
