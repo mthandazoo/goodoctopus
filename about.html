@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | GOOD OCTOPUS — AI Gold Trading Project</title>
+<meta name="description" content="Support our AI Gold Trading Project developed in Mauritius. Explore our story and donation plans." />
+<style>
+:root {
+  --deep-ocean: #021b33;
+  --mid-ocean: #064273;
+  --aqua-glow: #38bdf8;
+  --gold-accent: #f5b942;
+  --gold-light: #fde68a;
+  --gold-dark: #d97706;
+  --pink-octo: #ff6b9d;
+  --pink-light: #ff9ebb;
+  --pink-dark: #d94177;
+  --glass-bg: rgba(255, 255, 255, 0.10);
+  --glass-border: rgba(255, 255, 255, 0.22);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg, #075985 0%, #03396c 35%, #022447 70%, #011429 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+.ocean-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.water-glow {
+  position: absolute;
+  width: 140%;
+  height: 140%;
+  top: -20%;
+  left: -20%;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(245, 185, 66, 0.12), transparent 48%),
+    radial-gradient(circle at 75% 65%, rgba(56, 189, 248, 0.14), transparent 55%);
+  animation: pulseWater 11s ease-in-out infinite alternate;
+}
+
+@keyframes pulseWater {
+  to { transform: scale(1.08) translate(-2%, 2%); }
+}
+
+.sun-rays {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 80%;
+  background: repeating-linear-gradient(
+    105deg,
+    rgba(125, 211, 252, 0.08) 0px,
+    rgba(125, 211, 252, 0.08) 42px,
+    transparent 42px,
+    transparent 112px
+  );
+  mask-image: linear-gradient(to bottom, black, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+  animation: shimmerRays 8s ease-in-out infinite alternate;
+}
+
+@keyframes shimmerRays {
+  from { transform: skewX(-5deg) translateX(-18px); opacity: 0.6; }
+  to { transform: skewX(5deg) translateX(18px); opacity: 1; }
+}
+
+.bubbles span {
+  position: absolute;
+  bottom: -60px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(186, 230, 253, 0.18));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  animation: riseBubble linear infinite;
+}
+
+.bubbles span:nth-child(1) { left: 8%; width: 14px; height: 14px; animation-duration: 11s; }
+.bubbles span:nth-child(2) { left: 22%; width: 20px; height: 20px; animation-duration: 14s; animation-delay: 2s; }
+.bubbles span:nth-child(3) { left: 45%; width: 11px; height: 11px; animation-duration: 9s; animation-delay: 1s; }
+.bubbles span:nth-child(4) { left: 68%; width: 18px; height: 18px; animation-duration: 13s; animation-delay: 3s; }
+.bubbles span:nth-child(5) { left: 88%; width: 15px; height: 15px; animation-duration: 10s; animation-delay: 2s; }
+
+@keyframes riseBubble {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  15% { opacity: 0.75; }
+  100% { transform: translateY(-110vh) translateX(-16px) scale(1.1); opacity: 0; }
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(2, 27, 51, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 14px 18px;
+}
+
+.nav-inner {
+  max-width: 1080px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink-light), var(--pink-dark));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(255, 107, 157, 0.45);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-links a {
+  color: #bae6fd;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #ffffff;
+}
+
+.donate-nav-btn {
+  background: linear-gradient(135deg, var(--gold-accent), var(--gold-dark));
+  color: #021b33;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 719px) {
+  .nav-links a.text-link { display: none; }
+}
+
+main {
+  position: relative;
+  z-index: 10;
+  max-width: 980px;
+  margin: auto;
+  padding: 36px 18px 80px;
+}
+
+.story-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 24px;
+  padding: 34px 28px;
+  margin-bottom: 28px;
+  box-shadow: 0 16px 36px rgba(1, 20, 41, 0.4);
+}
+
+.location-kicker {
+  display: inline-block;
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  margin-bottom: 12px;
+}
+
+.story-card h1 {
+  font-size: clamp(26px, 4.5vw, 40px);
+  font-weight: 900;
+  line-height: 1.18;
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+
+.story-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #e0f2fe;
+  font-size: 16px;
+  max-width: 720px;
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.highlight-box {
+  background: rgba(2, 27, 51, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+
+.highlight-label {
+  font-size: 12px;
+  color: #bae6fd;
+  margin-bottom: 4px;
+}
+
+.highlight-value {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--gold-light);
+}
+
+.plans-section {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 24px;
+  padding: 32px 24px;
+  box-shadow: 0 16px 36px rgba(1, 20, 41, 0.4);
+}
+
+.plans-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.plans-header h2 {
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.plans-header p {
+  color: #bae6fd;
+  font-size: 15px;
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.plan-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 20px;
+  padding: 24px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.plan-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-light);
+}
+
+.plan-card.featured {
+  border: 2px solid var(--gold-accent);
+  background: linear-gradient(180deg, rgba(245, 185, 66, 0.22), rgba(6, 66, 115, 0.42));
+}
+
+.plan-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #e0f2fe;
+  margin-bottom: 8px;
+}
+
+.plan-price {
+  font-size: 36px;
+  font-weight: 900;
+  color: #ffffff;
+  margin-bottom: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.plan-btn:hover {
+  background: var(--gold-accent);
+  border-color: var(--gold-accent);
+  color: #021b33;
+}
+
+.closing-note {
+  text-align: center;
+  background: rgba(2, 27, 51, 0.65);
+  border: 1px solid rgba(245, 185, 66, 0.35);
+  border-radius: 16px;
+  padding: 18px 20px;
+  color: #fde68a;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(1, 16, 33, 0.82);
+  backdrop-filter: blur(10px);
+  padding: 18px;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal-card {
+  background: linear-gradient(180deg, #073b66, #032240);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 420px;
+  padding: 26px 22px;
+  position: relative;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+}
+
+.close-modal {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  color: #ffffff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.modal-card h3 {
+  font-size: 22px;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.modal-sub {
+  text-align: center;
+  color: #bae6fd;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.modal-card input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+  font-size: 15px;
+  outline: none;
+}
+
+.modal-card input::placeholder { color: #bae6fd; }
+
+.modal-submit {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, var(--gold-accent), var(--gold-dark));
+  color: #021b33;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#donorStatus {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--gold-light);
+  min-height: 20px;
+}
+
+footer {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 24px 16px 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: #bae6fd;
+  font-size: 13px;
+}
+
+footer a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  margin: 0 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="ocean-scene" aria-hidden="true">
+  <div class="water-glow"></div>
+  <div class="sun-rays"></div>
+  <div class="bubbles">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-badge">
+        <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="24" r="16" fill="#fff"/>
+          <circle cx="26" cy="23" r="2.5" fill="#021b33"/>
+          <circle cx="38" cy="23" r="2.5" fill="#021b33"/>
+          <path d="M18 36 Q14 50 10 52 M26 38 Q24 52 22 54 M38 38 Q40 52 42 54 M46 36 Q50 50 54 52"
+                stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <span>GOOD OCTOPUS</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="index.html" class="text-link">Home</a>
+      <a href="#donation-plans" class="text-link">Donation Plans</a>
+      <a href="about.html" class="text-link active">About Us</a>
+      <a href="#donation-plans" class="donate-nav-btn">Support Project</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="story-card">
+    <span class="location-kicker">Mauritius · 3 Years in Development · Focus on Gold</span>
+    <h1>Support Our AI Gold Trading Project – Donation Request</h1>
+
+    <div class="story-body">
+      <p>
+        We are a group of developers based in Mauritius building an AI designed to change trading.
+        Our focus is gold.
+      </p>
+      <p>
+        For the past three years, we have been developing this AI and building a strong community
+        around the project. We are now asking for donations to help us continue development and
+        bring this AI to completion.
+      </p>
+      <p>
+        Your donation directly supports our work: improving the AI, refining its gold trading
+        capabilities, and growing the community behind it.
+      </p>
+      <p>
+        You can choose any kind of donation, and it will be greatly appreciated. Every contribution
+        helps us move forward.
+      </p>
+    </div>
+
+    <div class="highlights">
+      <div class="highlight-box">
+        <div class="highlight-label">Team Location</div>
+        <div class="highlight-value">Mauritius</div>
+      </div>
+      <div class="highlight-box">
+        <div class="highlight-label">Development Track</div>
+        <div class="highlight-value">3 Years Built</div>
+      </div>
+      <div class="highlight-box">
+        <div class="highlight-label">Market Focus</div>
+        <div class="highlight-value">Gold Trading AI</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="donation-plans" class="plans-section">
+    <div class="plans-header">
+      <h2>Donation Plans</h2>
+      <p>Select a donation plan to support ongoing AI development and community growth.</p>
+    </div>
+
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div>
+          <div class="plan-name">Basic Donor</div>
+          <div class="plan-price">$20</div>
+        </div>
+        <button type="button" class="plan-btn" onclick="openDonorModal('Basic Donor ($20)')">
+          Donate $20
+        </button>
+      </div>
+
+      <div class="plan-card featured">
+        <div>
+          <div class="plan-name">Standard Donor</div>
+          <div class="plan-price">$50</div>
+        </div>
+        <button type="button" class="plan-btn" onclick="openDonorModal('Standard Donor ($50)')">
+          Donate $50
+        </button>
+      </div>
+
+      <div class="plan-card">
+        <div>
+          <div class="plan-name">Elite Donor</div>
+          <div class="plan-price">$100</div>
+        </div>
+        <button type="button" class="plan-btn" onclick="openDonorModal('Elite Donor ($100)')">
+          Donate $100
+        </button>
+      </div>
+
+      <div class="plan-card">
+        <div>
+          <div class="plan-name">Premium Donor</div>
+          <div class="plan-price">$1000</div>
+        </div>
+        <button type="button" class="plan-btn" onclick="openDonorModal('Premium Donor ($1000)')">
+          Donate $1000
+        </button>
+      </div>
+    </div>
+
+    <div class="closing-note">
+      If you believe in what we are building, please consider donating. Thank you for your support.
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div style="margin-bottom: 10px;">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="#donation-plans">Donation Plans</a>
+  </div>
+  <p>© 2026 GOOD OCTOPUS · AI Gold Trading Project (Mauritius)</p>
+</footer>
+
+<div id="donorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button type="button" class="close-modal" aria-label="Close modal" onclick="closeDonorModal()">×</button>
+    <h3 id="modalTitle">Complete Donation Pledge</h3>
+    <p id="modalPlanLabel" class="modal-sub">Selected Plan</p>
+    <form onsubmit="submitDonation(event)">
+      <input type="text" id="donorName" placeholder="Your Name" required />
+      <input type="email" id="donorEmail" placeholder="Email Address" required />
+      <button type="submit" class="modal-submit">Confirm Support</button>
+    </form>
+    <div id="donorStatus"></div>
+  </div>
+</div>
+
+<script>
+let activePlan = '';
+
+function openDonorModal(planName) {
+  activePlan = planName;
+  document.getElementById('modalPlanLabel').textContent = 'Selected Plan: ' + planName;
+  document.getElementById('donorStatus').textContent = '';
+  document.getElementById('donorModal').classList.add('open');
+}
+
+function closeDonorModal() {
+  document.getElementById('donorModal').classList.remove('open');
+}
+
+function submitDonation(e) {
+  e.preventDefault();
+  var name = document.getElementById('donorName').value.trim();
+  var email = document.getElementById('donorEmail').value.trim();
+  if (!name || !email) {
+    document.getElementById('donorStatus').textContent = 'Please enter your name and email.';
+    return;
+  }
+  document.getElementById('donorStatus').textContent =
+    'Thank you, ' + name + '! Your ' + activePlan + ' pledge has been recorded.';
+}
+
+document.getElementById('donorModal').addEventListener('click', function (e) {
+  if (e.target === this) closeDonorModal();
+});
+</script>
+
+</body>
+</html>
