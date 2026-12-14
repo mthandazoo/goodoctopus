@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOOD OCTOPUS | Good Things Happen When We Connect</title>
+<style>
+  :root {
+    --deep-ocean: #021b33;
+    --mid-ocean: #064273;
+    --bright-ocean: #0c7bb3;
+    --aqua-glow: #38bdf8;
+    --pink-octo: #ff6b9d;
+    --pink-octo-light: #ff9ebb;
+    --pink-octo-dark: #d94177;
+    --glass-bg: rgba(255, 255, 255, 0.12);
+    --glass-border: rgba(255, 255, 255, 0.24);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #075985 0%, #03396c 35%, #022447 70%, #011429 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ===== ANIMATED OCEAN BACKGROUND ===== */
+  .ocean-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* Rolling Top Ocean Waves */
+  .ocean-waves {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    opacity: 0.45;
+  }
+
+  .wave-layer {
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 200%;
+    height: 140px;
+    background-repeat: repeat-x;
+    background-size: 50% 100%;
+  }
+
+  .wave-1 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,40 C300,110 400,0 600,50 C800,100 900,10 1200,40 L1200,0 L0,0 Z' fill='%2338bdf8' fill-opacity='0.35'/%3E%3C/svg%3E");
+    animation: driftWave 12s linear infinite;
+  }
+
+  .wave-2 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C250,0 450,110 600,45 C750,-10 950,90 1200,60 L1200,0 L0,0 Z' fill='%237dd3fc' fill-opacity='0.25'/%3E%3C/svg%3E");
+    animation: driftWaveReverse 17s linear infinite;
+  }
+
+  @keyframes driftWave {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes driftWaveReverse {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+
+  /* Sun rays from surface */
+  .sun-rays {
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 120%;
+    height: 80%;
+    background: repeating-linear-gradient(
+      105deg,
+      rgba(125, 211, 252, 0.09) 0px,
+      rgba(125, 211, 252, 0.09) 42px,
+      transparent 42px,
+      transparent 112px
+    );
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95), transparent);
+    animation: shimmerRays 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes shimmerRays {
+    0% { transform: skewX(-5deg) translateX(-18px); opacity: 0.6; }
+    100% { transform: skewX(5deg) translateX(18px); opacity: 1; }
+  }
+
+  /* Underwater Caustic Glow Pulse */
+  .water-glow {
+    position: absolute;
+    width: 140%;
+    height: 140%;
+    top: -20%;
+    left: -20%;
+    background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.14), transparent 50%),
+                radial-gradient(circle at 75% 65%, rgba(14, 165, 233, 0.12), transparent 55%);
+    animation: pulseWater 11s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulseWater {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.08) translate(-2%, 2%); }
+  }
+
+  /* Rising Bubbles */
+  .bubbles span {
+    position: absolute;
+    bottom: -60px;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(186,230,253,0.18));
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 50%;
+    animation: riseBubble linear infinite;
+  }
+
+  .bubbles span:nth-child(1) { left: 6%; width: 14px; height: 14px; animation-duration: 10s; animation-delay: 0s; }
+  .bubbles span:nth-child(2) { left: 18%; width: 22px; height: 22px; animation-duration: 14s; animation-delay: 2s; }
+  .bubbles span:nth-child(3) { left: 32%; width: 10px; height: 10px; animation-duration: 8.5s; animation-delay: 3.5s; }
+  .bubbles span:nth-child(4) { left: 48%; width: 18px; height: 18px; animation-duration: 12s; animation-delay: 1s; }
+  .bubbles span:nth-child(5) { left: 62%; width: 26px; height: 26px; animation-duration: 16s; animation-delay: 2.8s; }
+  .bubbles span:nth-child(6) { left: 75%; width: 12px; height: 12px; animation-duration: 9.5s; animation-delay: 4.5s; }
+  .bubbles span:nth-child(7) { left: 86%; width: 20px; height: 20px; animation-duration: 13s; animation-delay: 2s; }
+  .bubbles span:nth-child(8) { left: 42%; width: 9px; height: 9px; animation-duration: 7.5s; animation-delay: 5s; }
+  .bubbles span:nth-child(9) { left: 93%; width: 15px; height: 15px; animation-duration: 11s; animation-delay: 1.5s; }
+  .bubbles span:nth-child(10) { left: 12%; width: 11px; height: 11px; animation-duration: 9s; animation-delay: 6s; }
+
+  @keyframes riseBubble {
+    0% {
+      transform: translateY(0) translateX(0) scale(0.8);
+      opacity: 0;
+    }
+    15% { opacity: 0.8; }
+    50% { transform: translateY(-50vh) translateX(20px) scale(1); }
+    85% { opacity: 0.65; }
+    100% {
+      transform: translateY(-110vh) translateX(-16px) scale(1.12);
+      opacity: 0;
+    }
+  }
+
+  /* Swimming Fish */
+  .fish {
+    position: absolute;
+    opacity: 0.38;
+    animation: swimRight linear infinite;
+  }
+
+  .fish-1 { top: 22%; left: -80px; width: 46px; animation-duration: 23s; }
+  .fish-2 { top: 54%; left: -120px; width: 34px; animation-duration: 18s; animation-delay: 5s; }
+  .fish-3 { top: 72%; right: -90px; width: 42px; animation: swimLeft 25s linear infinite 3s; }
+  .fish-4 { top: 38%; right: -70px; width: 28px; animation: swimLeft 20s linear infinite 9s; }
+
+  @keyframes swimRight {
+    0% { transform: translateX(-80px) translateY(0px); }
+    25% { transform: translateX(30vw) translateY(-10px); }
+    50% { transform: translateX(60vw) translateY(8px); }
+    75% { transform: translateX(90vw) translateY(-6px); }
+    100% { transform: translateX(115vw) translateY(0px); }
+  }
+
+  @keyframes swimLeft {
+    0% { transform: translateX(80px) scaleX(-1) translateY(0px); }
+    50% { transform: translateX(-55vw) scaleX(-1) translateY(-12px); }
+    100% { transform: translateX(-115vw) scaleX(-1) translateY(4px); }
+  }
+
+  /* Seafloor Kelp */
+  .seafloor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 130px;
+    overflow: hidden;
+  }
+
+  .kelp {
+    position: absolute;
+    bottom: -10px;
+    transform-origin: bottom center;
+    animation: swayKelp 4.8s ease-in-out infinite alternate;
+    opacity: 0.48;
+  }
+
+  @keyframes swayKelp {
+    0% { transform: rotate(-7deg); }
+    100% { transform: rotate(7deg); }
+  }
+
+  /* ===== NAVIGATION HEADER ===== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(2, 27, 51, 0.8);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 14px 18px;
+  }
+
+  .nav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 0.4px;
+  }
+
+  .brand-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-octo-light), var(--pink-octo-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(255, 107, 157, 0.45);
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .nav-links a.text-link {
+    color: #bae6fd;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  .nav-links a.text-link:hover {
+    color: #ffffff;
+  }
+
+  .dashboard-btn {
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+  }
+
+  .dashboard-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.55);
+  }
+
+  /* Secondary mobile sub-nav */
+  .sub-nav {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    padding-top: 10px;
+    margin-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .sub-nav a {
+    color: #e0f2fe;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  @media (min-width: 720px) {
+    .sub-nav { display: none; }
+  }
+  @media (max-width: 719px) {
+    .nav-links a.text-link { display: none; }
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  main {
+    position: relative;
+    z-index: 10;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 28px 18px 80px;
+  }
+
+  /* Hero Section */
+  .hero {
+    text-align: center;
+    padding: 20px 10px 36px;
+  }
+
+  /* Animated Pink Octopus */
+  .octopus-wrap {
+    width: 165px;
+    height: 165px;
+    margin: 0 auto 18px;
+    position: relative;
+    animation: floatOctopus 4.2s ease-in-out infinite;
+    filter: drop-shadow(0 16px 28px rgba(255, 107, 157, 0.35));
+  }
+
+  @keyframes floatOctopus {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-14px) rotate(2deg); }
+  }
+
+  .tentacle {
+    transform-origin: top center;
+    animation: waveTentacle 3s ease-in-out infinite alternate;
+  }
+  .tentacle-2 { animation-delay: 0.4s; }
+  .tentacle-3 { animation-delay: 0.8s; }
+  .tentacle-4 { animation-delay: 1.2s; }
+
+  @keyframes waveTentacle {
+    0% { transform: rotate(-5deg); }
+    100% { transform: rotate(6deg); }
+  }
+
+  .pill-tag {
+    display: inline-block;
+    background: rgba(255, 107, 157, 0.2);
+    border: 1px solid rgba(255, 158, 187, 0.45);
+    color: #ffd1e0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 14px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  .hero p.subtitle {
+    font-size: clamp(16px, 3.5vw, 19px);
+    color: #bae6fd;
+    max-width: 620px;
+    margin: 0 auto 26px;
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--pink-octo), var(--pink-octo-dark));
+    color: #fff;
+    border: none;
+    padding: 15px 28px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(255, 107, 157, 0.4);
+    transition: transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: var(--glass-bg);
+    color: #fff;
+    border: 1px solid var(--glass-border);
+    padding: 15px 26px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .btn-outline:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-about {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(2, 132, 199, 0.38));
+    color: #ffffff;
+    border: 1px solid rgba(125, 211, 252, 0.55);
+    padding: 15px 26px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-about:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+  }
+
+  /* Glass Cards */
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 22px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 32px rgba(1, 20, 41, 0.35);
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .pillar-item {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .pillar-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .pillar-item h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+    color: #ffffff;
+  }
+
+  .pillar-item p {
+    font-size: 14px;
+    color: #bae6fd;
+    line-height: 1.5;
+  }
+
+  /* Donor Accounts Section */
+  .section-header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+
+  .section-header h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .section-header p {
+    color: #bae6fd;
+    font-size: 15px;
+  }
+
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+  }
+
+  .tier-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.06) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+
+  .tier-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--pink-octo-light);
+  }
+
+  .tier-card.featured {
+    border: 2px solid var(--pink-octo);
+    background: linear-gradient(180deg, rgba(255,107,157,0.22) 0%, rgba(6,66,115,0.4) 100%);
+  }
+
+  .tier-badge {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--pink-octo);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+  }
+
+  .tier-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #e0f2fe;
+    margin-bottom: 8px;
+  }
+
+  .tier-price {
+    font-size: 36px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+
+  .tier-note {
+    font-size: 13px;
+    color: #bae6fd;
+    margin-bottom: 18px;
+    line-height: 1.4;
+  }
+
+  .tier-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .tier-btn:hover {
+    background: var(--pink-octo);
+    border-color: var(--pink-octo);
+  }
+
+  /* Notice Box */
+  .notice-box {
+    background: rgba(2, 27, 51, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #bae6fd;
+    line-height: 1.6;
+  }
+
+  /* Bottom Action Links (About Us & Terms and Conditions) */
+  .bottom-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .btn-terms {
+    background: rgba(2, 27, 51, 0.72);
+    color: #e0f2fe;
+    border: 1px solid rgba(125, 211, 252, 0.45);
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, background 0.2s, border-color 0.2s;
+  }
+
+  .btn-terms:hover {
+    transform: translateY(-2px);
+    background: rgba(12, 123, 179, 0.35);
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 24px 16px 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    color: #bae6fd;
+    font-size: 13px;
+  }
+
+  footer .footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  footer a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  /* ===== SIGN UP / LOGIN MODAL ===== */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(1, 16, 33, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 18px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: linear-gradient(180deg, #073b66 0%, #032240 100%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 420px;
+    padding: 26px 22px;
+    position: relative;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    animation: popModal 0.25s ease-out;
+  }
+
+  @keyframes popModal {
+    from { transform: scale(0.94); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .close-modal {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: rgba(255,255,255,0.12);
+    border: none;
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .modal-card h2 {
+    font-size: 22px;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  .modal-card p.modal-sub {
+    font-size: 14px;
+    color: #bae6fd;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .modal-card input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 16px;
+    outline: none;
+  }
+
+  .modal-card input::placeholder {
+    color: #bae6fd;
+  }
+
+  .modal-card input:focus {
+    border-color: var(--pink-octo-light);
+  }
+
+  .modal-submit {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, var(--pink-octo), var(--pink-octo-dark));
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+
+  .modal-switch {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: transparent;
+    color: #e0f2fe;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  .link-reset {
+    display: block;
+    text-align: right;
+    color: #7dd3fc;
+    font-size: 13px;
+    margin: -4px 0 12px;
+    cursor: pointer;
+    text-decoration: underline;
+    background: none;
+    border: none;
+    width: 100%;
+  }
+
+  #authMessage {
+    margin-top: 12px;
+    font-size: 14px;
+    text-align: center;
+    color: #ffd1e0;
+    min-height: 20px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ANIMATED OCEAN BACKGROUND -->
+<div class="ocean-scene" aria-hidden="true">
+  <div class="water-glow"></div>
+
+  <div class="ocean-waves">
+    <div class="wave-layer wave-1"></div>
+    <div class="wave-layer wave-2"></div>
+  </div>
+
+  <div class="sun-rays"></div>
+
+  <div class="bubbles">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span>
+  </div>
+
+  <!-- Swimming Fish SVGs -->
+  <svg class="fish fish-1" viewBox="0 0 64 32" fill="#7dd3fc">
+    <path d="M46 16c-8-10-22-12-34-4L2 6v20l10-6c12 8 26 6 34-4zm12 0l-10-7v14l10-7z"/>
+  </svg>
+  <svg class="fish fish-2" viewBox="0 0 64 32" fill="#bae6fd">
+    <path d="M46 16c-8-10-22-12-34-4L2 6v20l10-6c12 8 26 6 34-4zm12 0l-10-7v14l10-7z"/>
+  </svg>
+  <svg class="fish fish-3" viewBox="0 0 64 32" fill="#38bdf8">
+    <path d="M46 16c-8-10-22-12-34-4L2 6v20l10-6c12 8 26 6 34-4zm12 0l-10-7v14l10-7z"/>
+  </svg>
+  <svg class="fish fish-4" viewBox="0 0 64 32" fill="#e0f2fe">
+    <path d="M46 16c-8-10-22-12-34-4L2 6v20l10-6c12 8 26 6 34-4zm12 0l-10-7v14l10-7z"/>
+  </svg>
+
+  <!-- Underwater Plants -->
+  <div class="seafloor">
+    <svg class="kelp" style="left:6%; width:42px; height:110px;" viewBox="0 0 40 110">
+      <path d="M20 110 C10 85, 30 65, 18 40 C8 20, 25 10, 20 0" stroke="#0ea5e9" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </svg>
+    <svg class="kelp" style="left:14%; width:34px; height:85px; animation-delay:1s;" viewBox="0 0 40 110">
+      <path d="M20 110 C30 85, 10 65, 22 40 C30 20, 15 10, 20 0" stroke="#38bdf8" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <svg class="kelp" style="right:8%; width:44px; height:115px; animation-delay:0.5s;" viewBox="0 0 40 110">
+      <path d="M20 110 C10 85, 30 65, 18 40 C8 20, 25 10, 20 0" stroke="#0284c7" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </svg>
+    <svg class="kelp" style="right:17%; width:32px; height:80px; animation-delay:1.5s;" viewBox="0 0 40 110">
+      <path d="M20 110 C30 85, 10 65, 22 40 C30 20, 15 10, 20 0" stroke="#7dd3fc" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+
+<!-- TOP NAVIGATION -->
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-badge">
+        <svg width="22" height="22" viewBox="0 0 64 64">
+          <circle cx="32" cy="24" r="16" fill="#fff"/>
+          <circle cx="26" cy="23" r="2.5" fill="#021b33"/>
+          <circle cx="38" cy="23" r="2.5" fill="#021b33"/>
+          <path d="M18 36 Q14 50 10 52 M26 38 Q24 52 22 54 M38 38 Q40 52 42 54 M46 36 Q50 50 54 52" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <span>GOOD OCTOPUS</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="text-link">Home</a>
+      <a href="#donor-accounts" class="text-link">Donor Accounts</a>
+      <a href="about.html" class="text-link">About Us</a>
+      <a href="terms.html" class="text-link">Terms &amp; Conditions</a>
+      <button class="dashboard-btn" id="topDashboardBtn">Dashboard</button>
+    </nav>
+  </div>
+
+  <!-- Mobile Quick Links -->
+  <div class="sub-nav">
+    <a href="#donor-accounts">Donor Accounts</a>
+    <a href="about.html">About Us</a>
+    <a href="terms.html">Terms</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO SECTION WITH ANIMATED PINK OCTOPUS -->
+  <section class="hero">
+    <div class="octopus-wrap">
+      <svg viewBox="0 0 200 200" width="100%" height="100%">
+        <defs>
+          <radialGradient id="octoHead" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ffb3cc"/>
+            <stop offset="55%" stop-color="#ff6b9d"/>
+            <stop offset="100%" stop-color="#d94177"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Back Tentacles -->
+        <path class="tentacle tentacle-2" d="M62 115 C45 140, 30 165, 44 176 C52 182, 62 166, 72 132" fill="#d94177"/>
+        <path class="tentacle tentacle-3" d="M138 115 C155 140, 170 165, 156 176 C148 182, 138 166, 128 132" fill="#d94177"/>
+
+        <!-- Front Waving Tentacles -->
+        <path class="tentacle tentacle-1" d="M54 108 C26 122, 14 148, 28 158 C38 164, 48 144, 66 122" fill="url(#octoHead)"/>
+        <path class="tentacle tentacle-2" d="M78 122 C68 152, 62 180, 76 186 C86 190, 90 164, 94 126" fill="url(#octoHead)"/>
+        <path class="tentacle tentacle-3" d="M122 122 C132 152, 138 180, 124 186 C114 190, 110 164, 106 126" fill="url(#octoHead)"/>
+        <path class="tentacle tentacle-4" d="M146 108 C174 122, 186 148, 172 158 C162 164, 152 144, 134 122" fill="url(#octoHead)"/>
+
+        <!-- Octopus Head -->
+        <ellipse cx="100" cy="76" rx="54" ry="50" fill="url(#octoHead)"/>
+
+        <!-- Soft Highlight -->
+        <ellipse cx="80" cy="52" rx="16" ry="9" transform="rotate(-22 80 52)" fill="rgba(255,255,255,0.35)"/>
+
+        <!-- Cute Eyes -->
+        <circle cx="80" cy="80" r="8.5" fill="#021b33"/>
+        <circle cx="120" cy="80" r="8.5" fill="#021b33"/>
+        <circle cx="83" cy="77" r="3" fill="#ffffff"/>
+        <circle cx="123" cy="77" r="3" fill="#ffffff"/>
+
+        <!-- Rosy Cheeks & Smile -->
+        <ellipse cx="67" cy="91" rx="7" ry="4" fill="#ff3b7f" opacity="0.45"/>
+        <ellipse cx="133" cy="91" rx="7" ry="4" fill="#ff3b7f" opacity="0.45"/>
+        <path d="M92 92 Q100 100 108 92" stroke="#021b33" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+
+    <div class="pill-tag">International Community Platform</div>
+    <h1>GOOD THINGS HAPPEN WHEN WE CONNECT.</h1>
+    <p class="subtitle">A community built around voluntary contributions, connection and appreciation.</p>
+
+    <div class="hero-actions">
+      <button class="btn-primary" id="heroActionBtn">Join Community</button>
+      <a href="about.html" class="btn-about">About Us</a>
+      <a href="#donor-accounts" class="btn-outline">Explore Donor Accounts</a>
+    </div>
+  </section>
+
+  <!-- CORE PILLARS -->
+  <section class="pillars">
+    <div class="pillar-item">
+      <div class="pillar-icon">🌊</div>
+      <h3>Connection</h3>
+      <p>Bringing people together across borders through shared generosity and referrals.</p>
+    </div>
+    <div class="pillar-item">
+      <div class="pillar-icon">🤝</div>
+      <h3>Community</h3>
+      <p>Voluntary contributions power community initiatives and our gold-trading AI bot.</p>
+    </div>
+    <div class="pillar-item">
+      <div class="pillar-icon">🎁</div>
+      <h3>Appreciation</h3>
+      <p>Members can receive appreciation gifts as a thank-you for active community support.</p>
+    </div>
+  </section>
+
+  <!-- EXPLORE DONOR ACCOUNTS -->
+  <section id="donor-accounts" class="glass-card">
+    <div class="section-header">
+      <h2>Explore Donor Accounts</h2>
+      <p>Choose a voluntary contribution level that suits you.</p>
+    </div>
+
+    <div class="tiers-grid">
+      <div class="tier-card">
+        <div class="tier-name">Basic</div>
+        <div class="tier-price">$10</div>
+        <div class="tier-note">Entry voluntary contribution level</div>
+        <button class="tier-btn" data-tier="Basic ($10)">Select Basic</button>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-name">Standard</div>
+        <div class="tier-price">$50</div>
+        <div class="tier-note">Community supporter contribution level</div>
+        <button class="tier-btn" data-tier="Standard ($50)">Select Standard</button>
+      </div>
+
+      <div class="tier-card featured">
+        <div class="tier-badge">POPULAR</div>
+        <div class="tier-name">Elite</div>
+        <div class="tier-price">$100</div>
+        <div class="tier-note">Expanded appreciation &amp; referral access</div>
+        <button class="tier-btn" data-tier="Elite ($100)">Select Elite</button>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-name">Premium</div>
+        <div class="tier-price">$1,000</div>
+        <div class="tier-note">Highest voluntary contribution tier</div>
+        <button class="tier-btn" data-tier="Premium ($1,000)">Select Premium</button>
+      </div>
+    </div>
+
+    <div class="notice-box">
+      <strong>Important Notice:</strong> All contributions on GOOD OCTOPUS are voluntary donations, not investments. Upgrading requires the full contribution for the new level, and downgrades require approval. Appreciation gifts are discretionary community thank-yous—not guaranteed profits or investment returns. Gold trading carries significant risk.
+    </div>
+
+    <!-- PROMINENT ABOUT US & TERMS AND CONDITIONS BUTTONS -->
+    <div class="bottom-cta-row">
+      <a href="about.html" class="btn-about">About Us</a>
+      <a href="terms.html" class="btn-terms">Terms &amp; Conditions</a>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="terms.html">Terms &amp; Conditions</a>
+    <a href="#" id="footerDashboardLink">Member Dashboard</a>
+  </div>
+  <p>© 2026 GOOD OCTOPUS. Good things happen when we connect.</p>
+</footer>
+
+<!-- SIGN UP / LOGIN MODAL (Shown when unsigned user clicks Dashboard or Join) -->
+<div class="modal-backdrop" id="authModal">
+  <div class="modal-card">
+    <button class="close-modal" id="closeModalBtn" aria-label="Close">✕</button>
+
+    <!-- REGISTER VIEW (Default for new visitors) -->
+    <div id="registerBox">
+      <h2>Create Your Account 🐙</h2>
+      <p class="modal-sub">Sign up first to access your Member Dashboard.</p>
+      <form id="registerForm">
+        <input type="text" id="registerName" placeholder="Full name" required>
+        <input type="email" id="registerEmail" placeholder="Email address" required>
+        <input type="password" id="registerPassword" placeholder="Password (minimum 6 characters)" minlength="6" required>
+        <button type="submit" class="modal-submit">Create Account &amp; Continue</button>
+      </form>
+      <button type="button" class="modal-switch" id="showLoginBtn">Already have an account? Log In</button>
+    </div>
+
+    <!-- LOGIN VIEW -->
+    <div id="loginBox" style="display:none;">
+      <h2>Member Login 🐙</h2>
+      <p class="modal-sub">Sign in to open your Good Octopus dashboard.</p>
+      <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email address" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <button type="button" class="link-reset" id="resetPasswordBtn">Forgot password?</button>
+        <button type="submit" class="modal-submit">Log In to Dashboard</button>
+      </form>
+      <button type="button" class="modal-switch" id="showRegisterBtn">New here? Create Account</button>
+    </div>
+
+    <p id="authMessage"></p>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import {
+    getAuth,
+    onAuthStateChanged,
+    setPersistence,
+    browserLocalPersistence,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    sendPasswordResetEmail,
+    updateProfile
+  } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    setDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAY_ZYcSSOFqv5CSDY8idN2jXOI3G3fFe4",
+    authDomain: "goodoctopus-e2913.firebaseapp.com",
+    projectId: "goodoctopus-e2913",
+    storageBucket: "goodoctopus-e2913.firebasestorage.app",
+    messagingSenderId: "425015517012",
+    appId: "1:425015517012:web:86be37889c0d6a860872c1",
+    measurementId: "G-5HWBERMSSS"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  await setPersistence(auth, browserLocalPersistence);
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const refParam = urlParams.get("ref");
+  if (refParam) {
+    localStorage.setItem("goodOctopusRef", refParam);
+  }
+
+  let currentUser = null;
+
+  const authModal = document.getElementById("authModal");
+  const registerBox = document.getElementById("registerBox");
+  const loginBox = document.getElementById("loginBox");
+  const authMessage = document.getElementById("authMessage");
+  const topDashboardBtn = document.getElementById("topDashboardBtn");
+  const heroActionBtn = document.getElementById("heroActionBtn");
+
+  function openAuthModal(mode = "register") {
+    authMessage.textContent = "";
+    if (mode === "login") {
+      registerBox.style.display = "none";
+      loginBox.style.display = "block";
+    } else {
+      loginBox.style.display = "none";
+      registerBox.style.display = "block";
+    }
+    authModal.classList.add("open");
+  }
+
+  function closeAuthModal() {
+    authModal.classList.remove("open");
+  }
+
+  function handleDashboardAccess() {
+    if (currentUser) {
+      window.location.href = "dashboard.html";
+    } else {
+      openAuthModal("register");
+    }
+  }
+
+  onAuthStateChanged(auth, (user) => {
+    currentUser = user;
+    if (user) {
+      topDashboardBtn.textContent = "Dashboard";
+      heroActionBtn.textContent = "Open My Dashboard";
+    } else {
+      topDashboardBtn.textContent = "Dashboard";
+      heroActionBtn.textContent = "Join Community";
+    }
+  });
+
+  topDashboardBtn.addEventListener("click", handleDashboardAccess);
+  heroActionBtn.addEventListener("click", handleDashboardAccess);
+  document.getElementById("footerDashboardLink").addEventListener("click", (e) => {
+    e.preventDefault();
+    handleDashboardAccess();
+  });
+
+  document.querySelectorAll(".tier-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (currentUser) {
+        window.location.href = "dashboard.html";
+      } else {
+        openAuthModal("register");
+      }
+    });
+  });
+
+  document.getElementById("closeModalBtn").addEventListener("click", closeAuthModal);
+  authModal.addEventListener("click", (e) => {
+    if (e.target === authModal) closeAuthModal();
+  });
+
+  document.getElementById("showLoginBtn").addEventListener("click", () => openAuthModal("login"));
+  document.getElementById("showRegisterBtn").addEventListener("click", () => openAuthModal("register"));
+
+  document.getElementById("registerForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = document.getElementById("registerName").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
+
+    authMessage.textContent = "Creating your account...";
+
+    try {
+      const credential = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(credential.user, { displayName: name });
+
+      const referredBy = localStorage.getItem("goodOctopusRef") || null;
+
+      await setDoc(doc(db, "users", credential.user.uid), {
+        uid: credential.user.uid,
+        fullName: name,
+        email: email,
+        accountLevel: "None",
+        accountStatus: "Active",
+        availableGifts: 0,
+        referredBy: referredBy,
+        createdAt: serverTimestamp()
+      });
+
+      authMessage.textContent = "Account created! Opening dashboard...";
+      window.location.href = "dashboard.html";
+    } catch (error) {
+      authMessage.textContent = error.message;
+    }
+  });
+
+  document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    authMessage.textContent = "Signing in...";
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      authMessage.textContent = "Success! Opening dashboard...";
+      window.location.href = "dashboard.html";
+    } catch (error) {
+      authMessage.textContent = error.message;
+    }
+  });
+
+  document.getElementById("resetPasswordBtn").addEventListener("click", async () => {
+    const email = document.getElementById("loginEmail").value.trim();
+    if (!email) {
+      authMessage.textContent = "Enter your email address above first, then click Forgot password.";
+      return;
+    }
+    try {
+      await sendPasswordResetEmail(auth, email);
+      authMessage.textContent = "Password reset link sent to your email.";
+    } catch (error) {
+      authMessage.textContent = error.message;
+    }
+  });
+</script>
+</body>
+</html>
